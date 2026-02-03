@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Love Page ❤️</title>
+<style>
+body{
+    margin:0;
+    font-family:cursive;
+    background:linear-gradient(#ffb6c1,#ffe4e1);
+    color:#4a0033;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.section{padding:60px 20px;}
+
+h1{font-size:32px;}
+.small{font-size:16px;}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.yes{
+    background:pink;
+    color:#800040;
+    animation:pulse 2s infinite;
+    box-shadow:0 0 15px pink;
+}
+
+.no{
+    background:#eee;
+    color:#444;
+    transform:scale(0.9);
+}
+
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+    100%{transform:scale(1)}
+}
+
+.typing{
+    font-size:20px;
+    white-space:nowrap;
+    overflow:hidden;
+    border-right:2px solid;
+    width:0;
+    animation:typing 4s steps(40,end) forwards;
+}
+
+@keyframes typing{to{width:100%}}
+
+.box{
+    border:3px solid pink;
+    padding:20px;
+    border-radius:20px;
+    margin:20px auto;
+    max-width:500px;
+    box-shadow:0 0 20px pink;
+    color:#800040;
+}
+
+.gift{
+    font-size:50px;
+    cursor:pointer;
+    animation:shake 1.5s infinite;
+}
+
+@keyframes shake{
+    0%{transform:rotate(0)}
+    25%{transform:rotate(5deg)}
+    50%{transform:rotate(-5deg)}
+    75%{transform:rotate(5deg)}
+    100%{transform:rotate(0)}
+}
+
+.heart{font-size:50px; animation:beat 1s infinite;}
+@keyframes beat{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.3)}
+    100%{transform:scale(1)}
+}
+
+.dark{background:black;color:pink;}
+.emoji{font-size:30px; margin:2px;}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="section">
+<h1>will you be my valentine tonight ? 💖💖</h1>
+<p class="small">from your loving janu 💕💗</p>
+
+<button class="yes" onclick="yes1()">Yes 💗💖</button>
+<button class="no" onclick="no1()">No 💔</button>
+
+<p id="reply1"></p>
+</div>
+
+<div class="section">
+<p class="typing">Mai kab se intzar rha tha 💓💞💗</p>
+</div>
+
+<div class="section">
+<p>Aapke liye ek surprise hai my janu 💖🎉🎀</p>
+<button onclick="scrollToPage2()">Next ➜ 💝</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="section" id="page2">
+<div class="box">
+<b>
+Jana foolo jaisi ho tum 💖💖,<br>
+Itna kaise likhti ho tum 💗💗,<br>
+Ungliyan dukhti hongi 💕💕,<br>
+Exam kaise deti ho tum 💖💞,<br>
+Meri bat to suni nhi jati 💓💗,<br>
+Pathak ji ka lecture kaise sunti ho tum 💝💖
+</b>
+</div>
+
+<p>🎁💖🎉</p>
+<p>Click on gift for surprise 💗💞</p>
+<div class="gift" onclick="gift1()">🎁💖</div>
+<p id="giftText1"></p>
+
+<p>Aage scroll kro na madam ji 💖💝</p>
+
+<div class="gift" onclick="gift2()">🎁💗</div>
+<p id="giftText2"></p>
+
+<button onclick="scrollToPage3()">Next ➜ 💖</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="section" id="page3">
+<h2>Accept my love and choose one option 💕💓</h2>
+
+<button class="yes" onclick="finalYes()">yes,i love you my dear 💖💗</button>
+<button class="no" onclick="finalNo()">no, i don't love you 💔</button>
+
+<p id="finalText"></p>
+</div>
+
+<script>
+function yes1(){
+    document.getElementById("reply1").innerText="Mujhe pta tha cutie 💖💓";
+}
+function no1(){
+    document.getElementById("reply1").innerText="Please janu 🥺💔";
+}
+
+function scrollToPage2(){
+    document.getElementById("page2").scrollIntoView({behavior:"smooth"});
+}
+
+function gift1(){
+    document.getElementById("giftText1").innerHTML=
+    "Tumko dekha to maloom hua 💖💗💞, Ho skta hai koi Chand se bhi khubsurat ho 💓💝";
+}
+
+function gift2(){
+    document.getElementById("giftText2").innerHTML=
+    "<div class='box'><div class='heart'>❤️💖💗</div>I love you 3000 💕💓</div>";
+}
+
+function scrollToPage3(){
+    document.getElementById("page3").scrollIntoView({behavior:"smooth"});
+}
+
+function finalYes(){
+    document.body.classList.add("dark");
+    document.getElementById("finalText").innerHTML=
+    "<div class='heart'>❤️💖💗💕</div><h1>Happy velentine day meri jan 💖💝💓</h1>";
+}
+
+function finalNo(){
+    document.getElementById("finalText").innerHTML=
+    "Mujhe sambhal kar rkhna dost 💔, ek din mujhse bhi tujhe pyar ho skta hai 💗💖";
+}
+</script>
+
+</body>
+</html>
